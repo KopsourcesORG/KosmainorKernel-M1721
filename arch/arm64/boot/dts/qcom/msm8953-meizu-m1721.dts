@@ -263,8 +263,9 @@
 
 	status = "okay";
 
-	panel: panel@0 {
-		compatible = "meizu,m1721-hx8399c-tcl";
+	panel@0 {
+		/* lk2nd prepends the compatible for the detected panel. */
+		compatible = "meizu,m1721-panel", "meizu,m1721-hx8399c-tcl";
 		reg = <0>;
 
 		backlight = <&pmi8950_wled>;

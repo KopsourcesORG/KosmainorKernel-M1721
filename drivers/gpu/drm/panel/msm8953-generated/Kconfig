@@ -5,17 +5,22 @@ menu "MSM8953 panel drivers generated with linux-mdss-dsi-panel-driver-generator
 config DRM_PANEL_MSM8953_GENERATED
 	tristate "Select all generated MSM8953 panel drivers by default"
 
+config DRM_PANEL_MEIZU_M1721
+	tristate "Meizu M6 Note (m1721) 1080p panels"
+	depends on DRM
+	default DRM_PANEL_MEIZU_M1721_HX8399C_TCL
+	default DRM_PANEL_MSM8953_GENERATED
+	help
+	  Support the HX8399C TCL, HX8399C Holitech and ILI7807D TXDKJ
+	  panels using the panel compatible selected by lk2nd at boot.
+	  Without a selection, the original TCL panel is used. The variant
+	  parameter can override the selection with tcl, holitech or txdkj.
+	  When built as a module, the existing panel-meizu-m1721-hx8399c-tcl
+	  module name is retained for initramfs compatibility.
+
 config DRM_PANEL_MEIZU_M1721_HX8399C_TCL
-	tristate "Meizu M6 Note (m1721) Himax HX8399C TCL 1080p"
-	default DRM_PANEL_MSM8953_GENERATED
-
-config DRM_PANEL_MEIZU_M1721_HX8399C_HOLITECH
-	tristate "Meizu M6 Note (m1721) Himax HX8399C Holitech 1080p"
-	default DRM_PANEL_MSM8953_GENERATED
-
-config DRM_PANEL_MEIZU_M1721_ILI7807D_TXDKJ
-	tristate "Meizu M6 Note (m1721) Ilitek ILI7807D TXDKJ 1080p"
-	default DRM_PANEL_MSM8953_GENERATED
+	tristate "Meizu M6 Note (m1721) panels (legacy config alias)"
+	select DRM_PANEL_MEIZU_M1721
 
 config DRM_PANEL_ASUS_ZE520KL_ILI7807B_BOE
 	tristate "Asus ZE520KL ILI7807B BOE"
