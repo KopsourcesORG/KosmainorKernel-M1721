@@ -1,0 +1,54 @@
+name: Build Meizu M6 Note kernel
+
+on:
+  push:
+    branches: [postmarketos]
+  pull_request:
+    branches: [postmarketos]
+  workflow_dispatch:
+
+concurrency:
+  group: m1721-kernel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ARCH: arm64
+      LLVM: "1"
+
+    steps:
+      - name: Check out kernel
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison clang dwarves flex kmod libelf-dev libssl-dev lld llvm python3
+
+      - name: Configure and build
+        run: |
+          make O=out m1721_defconfig
+          make -j"$(nproc)" O=out vmlinux modules Image.gz qcom/msm8953-meizu-m1721.dtb
+          mkdir -p artifact/boot
+          cp out/arch/arm64/boot/Image.gz artifact/boot/
+          cp out/arch/arm64/boot/dts/qcom/msm8953-meizu-m1721.dtb artifact/boot/
+          cp out/include/config/kernel.release artifact/
+          release=$(cat out/include/config/kernel.release)
+          make O=out INSTALL_MOD_PATH="$PWD/out/modules-root" modules_install
+          rm -f "out/modules-root/lib/modules/$release/build" \
+            "out/modules-root/lib/modules/$release/source"
+          depmod -b "$PWD/out/modules-root" "$release"
+          tar -C out/modules-root -czf "artifact/modules-$release.tar.gz" \
+            "lib/modules/$release"
+          test -s "artifact/modules-$release.tar.gz"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: m1721-kernel-${{ github.sha }}
+          path: artifact/
+          if-no-files-found: error
+          retention-days: 14

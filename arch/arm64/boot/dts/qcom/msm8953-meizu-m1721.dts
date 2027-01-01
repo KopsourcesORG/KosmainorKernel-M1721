@@ -264,8 +264,8 @@
 	status = "okay";
 
 	panel@0 {
-		/* lk2nd prepends the compatible for the detected panel. */
-		compatible = "meizu,m1721-panel", "meizu,m1721-hx8399c-tcl";
+		/* lk2nd prepends the detected compatible; TXDKJ is the fallback. */
+		compatible = "meizu,m1721-ili7807d-txdkj", "meizu,m1721-panel";
 		reg = <0>;
 
 		backlight = <&pmi8950_wled>;
