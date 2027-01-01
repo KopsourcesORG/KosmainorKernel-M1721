@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+#include "msm8953-meizu-m1721.dts"
+
+&panel {
+	compatible = "meizu,m1721-hx8399c-holitech";
+};
